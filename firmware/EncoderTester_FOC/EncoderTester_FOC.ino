@@ -6,17 +6,32 @@
 #include "encoders/as5048a/MagneticSensorAS5048A.h"
 /*
 In Arduino IDE, ensure that the libraries above are installed 
+
+SPI Pins:
 https://docs.arduino.cc/language-reference/en/functions/communication/SPI/
 
 
 For an Arduino Mega
 50 = cipo = miso
 51 = copi = mosi
-52 = sck = sck
-53 = ncs
+52 = clk = sck
+53 = cs = ncs
 
+For an Arduino Uno
+
+12 = cipo = miso
+11 = copi = mosi
+13 = clk = sck
+10 - cs = ncs
+
+NOTE: even though the CS/nCS pin is listed as 53 and 10 for the Arduino Mega and Uno respectively, you can choose any digital pin you want. 
+The listed pins are just the default ones of the respective microcontroller. 
 */
+// if using an Arduino Mega:
 #define SENSOR1_CS 53 // some digital pin that you're using as the nCS pin
+
+// if using an Arduino Uno
+//#define SENSOR1_CS 10
 MagneticSensorAS5048A sensor1(SENSOR1_CS);
 
 
