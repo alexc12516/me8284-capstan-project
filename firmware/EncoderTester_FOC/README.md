@@ -34,6 +34,10 @@ Note: the SPI Pins website refers to the SPI pins by their alternate names - the
 
 *the pin can be redefined in the code if you wish
 
+Code:
+
+The code uses the SimpleFOC library for controlling the encoder.  The Github is linked below. 
+
 SimpleFOC Github for AS5048a: https://github.com/simplefoc/Arduino-FOC-drivers/blob/master/src/encoders/as5048a/README.md
 
 
