@@ -2,6 +2,15 @@
 
 Fall 2026 ME 8284 group project, Team **Capstan** (University of Minnesota).
 
+<p align="center">
+  <img src="hardware/Media/Capstan%20Full%20Assembly.jpeg" width="200" />
+  <img src="hardware/Media/Screenshot%202026-12-07%20145710.png" width="200" />
+</p>
+
+<p align="center">
+The Capstan and Haptic Telegraph final assembly.
+</p>
+
 ## Objective
 
 Add a capstan and direct drive to a Haptic Telegraph and run a simple haptic program.
