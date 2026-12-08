@@ -54,3 +54,7 @@ Close the Arduino Serial Monitor first: only one program can use the port.
 ## Model vs experiment
 `python analysis/compare_model.py analysis/data/spring_k100.csv` fits a plant model to the
 recorded spring releases and plots model vs measured handle position.
+
+## Demo
+[demo/spring_demo_with_logs.mp4](demo/spring_demo_with_logs.mp4): virtual spring (K = 100 N/m) on the device,
+iPhone camera on the left and the live Serial Monitor log on the right (14 s).
