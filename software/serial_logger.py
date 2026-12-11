@@ -5,13 +5,23 @@ import time
 
 import serial
 
-HEADER = "t_ms,raw,theta_h_rad,x_mm,F_N,duty,loop_us"
+HEADER = "t_ms,x_mm,x_top_mm,F_N,duty,load_g,loop_us"
+
+
+def wait_for(ser, match, timeout):
+    # Read lines until one matches, return it, or None after timeout.
+    t_end = time.time() + timeout
+    while time.time() < t_end:
+        line = ser.readline().decode(errors="ignore").strip()
+        if line and match(line):
+            return line
+    return None
 
 
 def main():
     ap = argparse.ArgumentParser(description="Record HapticSpring serial data to CSV.")
     ap.add_argument("--port", required=True, help="serial port, e.g. /dev/ttyACM0 or COM3")
-    ap.add_argument("--baud", type=int, default=115200)
+    ap.add_argument("--baud", type=int, default=250000)
     ap.add_argument("--out", required=True, help="CSV file to write")
     ap.add_argument("--send", action="append", default=[], help="command to send after connecting (repeatable)")
     ap.add_argument("--echo", type=int, default=0, help="print every Nth row to the terminal (0 = off)")
@@ -21,12 +31,17 @@ def main():
     out = pathlib.Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
 
-    with serial.Serial(args.port, args.baud, timeout=1) as ser, open(out, "w") as f:
-        time.sleep(2.0)  # opening the port resets the Arduino
-        ser.reset_input_buffer()
+    with serial.Serial(args.port, args.baud, timeout=0.2) as ser, open(out, "w") as f:
+        wait_for(ser, lambda l: l.startswith("# HapticSpring ready"), 8.0)  # opening the port resets the Arduino
         for c in args.send:
-            ser.write((c + "\n").encode())
-            time.sleep(0.2)
+            for attempt in range(3):  # resend if the command was lost
+                ser.write((c + "\n").encode())
+                ack = wait_for(ser, lambda l: l.startswith("# "), 1.0)
+                if ack:
+                    print(f"{c}: {ack}")
+                    break
+            else:
+                print(f"WARNING: no reply to {c}")
         f.write(HEADER + "\n")
         n, t0 = 0, time.time()
         try:
