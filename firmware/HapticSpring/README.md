@@ -70,8 +70,5 @@ Close the Arduino Serial Monitor first: only one program can use the port.
 plots load-cell force against handle displacement with the commanded K line.
 
 ## Demo
-- Low stiffness: [low_stiffness.mp4](https://drive.google.com/file/d/1Mpf91EUKHSbMYSQ2WmQKyBAEalHxFLyu/view)
-- High stiffness: [high_stiffness.mp4](https://drive.google.com/file/d/1IxSDgtHpLmfoldXSvjEd7levTMaf0ED9/view)
-
-[demo/spring_demo_with_logs.mp4](demo/spring_demo_with_logs.mp4): virtual spring (K = 100 N/m) on the device,
-iPhone camera on the left and the live Serial Monitor log on the right (14 s).
+- Low stiffness (K = 50 N/m): [low_stiffness.mp4](https://drive.google.com/file/d/1Mpf91EUKHSbMYSQ2WmQKyBAEalHxFLyu/view)
+- High stiffness (K = 150 N/m): [high_stiffness.mp4](https://drive.google.com/file/d/1IxSDgtHpLmfoldXSvjEd7levTMaf0ED9/view)
