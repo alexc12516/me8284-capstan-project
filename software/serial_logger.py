@@ -1,4 +1,4 @@
-# Record the CSV stream from firmware/HapticSpring to a file (needs pyserial).
+# Record the HapticSpring CSV stream to a file.
 import argparse
 import pathlib
 import time
@@ -9,7 +9,6 @@ HEADER = "t_ms,x_mm,x_top_mm,F_N,duty,load_g,loop_us"
 
 
 def wait_for(ser, match, timeout):
-    # Read lines until one matches, return it, or None after timeout.
     t_end = time.time() + timeout
     while time.time() < t_end:
         line = ser.readline().decode(errors="ignore").strip()
@@ -32,9 +31,9 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
 
     with serial.Serial(args.port, args.baud, timeout=0.2) as ser, open(out, "w") as f:
-        wait_for(ser, lambda l: l.startswith("# HapticSpring ready"), 8.0)  # opening the port resets the Arduino
+        wait_for(ser, lambda l: l.startswith("# HapticSpring ready"), 8.0)
         for c in args.send:
-            for attempt in range(3):  # resend if the command was lost
+            for attempt in range(3):
                 ser.write((c + "\n").encode())
                 ack = wait_for(ser, lambda l: l.startswith("# "), 1.0)
                 if ack:
@@ -49,21 +48,21 @@ def main():
                 line = ser.readline().decode(errors="ignore").strip()
                 if not line or line == HEADER:
                     continue
-                if line.startswith("#"):  # firmware status message, not data
+                if line.startswith("#"):
                     print(line)
                     continue
-                if line.count(",") != HEADER.count(","):  # partial line at start-up
+                if line.count(",") != HEADER.count(","):
                     continue
                 f.write(line + "\n")
                 n += 1
-                if args.echo and n % args.echo == 0:  # live view for screen recording
+                if args.echo and n % args.echo == 0:
                     print(line)
                 elif not args.echo and n % 500 == 0:
                     print(f"{n} samples")
         except KeyboardInterrupt:
             pass
         finally:
-            ser.write(b"O\n")  # leave the motor off
+            ser.write(b"O\n")  # motor off on exit
     print(f"saved {n} samples to {out}")
 
 

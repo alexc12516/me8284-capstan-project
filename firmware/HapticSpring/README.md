@@ -1,7 +1,7 @@
 # HapticSpring
 
-Haptic rendering firmware for the capstan Hapkit: virtual spring, virtual wall,
-open-loop sine excitation (for Bode plots) and CSV logging over serial.
+Haptic rendering firmware for the capstan Hapkit: virtual spring F = -K·x with stiffness set over serial
+(low/high stiffness demos), two encoders and a load cell logged as CSV (force vs. displacement data).
 
 Hardware is the same as in `../TwoEncoderTester` and `../CapstanProportionalControl_TopEncoder`:
 Arduino Mega 2560, two AS5048A encoders on SPI (motor shaft CS pin 53, sector pivot "top" CS pin 48),
@@ -21,24 +21,20 @@ Arduino IDE -> Library Manager: **Simple FOC** and **SimpleFOCDrivers**.
 | `MOTOR_DIR` | +1 or -1 | `-1`, direction confirmed by Thomas |
 | `DUTY_MIN` | smallest duty that moves the motor | 120/255 at 31 kHz PWM (was 100/255 at 490 Hz; 150/255 caused chatter at the dead-band edge) |
 | `DUTY_EPS` | commands below this are zero | 0.05 |
-| `K_WALL_DEFAULT` | wall stiffness [N/m] | 70 (300 and 100 buzzed) |
 
 ## First power-up, in this order
 1. Hold the handle, power the motor supply, open Serial Monitor at **250000**.
    The motor starts **off**; rows of CSV data should scroll.
 2. Move the handle by hand: `x_mm` and `x_top_mm` must change smoothly, with the same sign and similar size.
-3. Send `L` to pause logging if it is hard to read, `L` again to resume.
-4. Centre the handle and send `Z` (sets x = 0).
-5. Send `D0.1`: the motor pushes gently one way. Send `O` to stop.
-   Move the handle to a positive `x_mm` and send `K50` then `S`:
+3. Centre the handle and send `Z` (sets x = 0).
+4. Move the handle to a positive `x_mm` and send `K50` then `S`:
    the handle must be pulled **back** to centre. If it is pushed away, send `O`,
    flip `MOTOR_DIR` in `config.h` and re-upload.
-6. Raise stiffness gradually (`K100`, `K200`, ...). If the handle buzzes, back off
-   or add damping (`B0.2`). `loop_us` should stay near 1000.
+5. Change stiffness on the fly: `K50` (low) and `K150` (high). If the handle buzzes, lower K.
+   `loop_us` should stay near 1000.
 
 ## Commands
-`O` off · `Z` zero · `S` spring · `W` wall · `K<k>` stiffness N/m · `B<b>` damping N s/m ·
-`E<f>,<U>` sine excitation (Hz, duty 0-1) · `D<u>` constant duty -1..1 · `M<n>` friction lift `DUTY_MIN` = n/255 until reset · `L` logging on/off · `T` slowest time of each loop stage [µs]
+`O` motor off · `Z` zero encoders and load cell · `S` spring on · `K<k>` stiffness N/m
 
 ## CSV columns
 `t_ms, x_mm, x_top_mm, F_N, duty, load_g, loop_us`

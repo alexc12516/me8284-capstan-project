@@ -28,7 +28,3 @@ const unsigned int  LOG_DECIMATION = 10;    // log every 10th cycle -> 100 Hz
 const long          SERIAL_BAUD    = 250000; // fast enough that logging does not stall the loop
 
 const float K_SPRING_DEFAULT = 100.0f;   // virtual spring stiffness k [N/m]
-const float K_WALL_DEFAULT   = 70.0f;    // virtual wall stiffness k_w [N/m]
-const float X_WALL_DEFAULT   = 0.010f;   // wall position x_w [m]
-const float B_DAMP_DEFAULT   = 0.0f;     // optional virtual damping b [N s/m]
-const float VEL_FILTER_ALPHA = 0.1f;     // low-pass weight for the velocity estimate
