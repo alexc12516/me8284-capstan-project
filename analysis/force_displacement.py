@@ -1,4 +1,4 @@
-# Force vs capstan (handle) displacement: load-cell force against x_mm, split into push-out and return, vs the commanded spring.
+# Load-cell force vs handle displacement for HapticSpring logs.
 import argparse
 import pathlib
 
@@ -9,7 +9,6 @@ G = 9.81
 
 
 def load_force(d):
-    # Measured force in N from either log format (load_g or load_N column).
     names = d.dtype.names
     if "load_g" in names:
         return d["load_g"] * G / 1000.0
@@ -19,7 +18,6 @@ def load_force(d):
 
 
 def binned(x, f, edges):
-    # Mean force per displacement bin, bins with at least 5 samples.
     idx = np.digitize(x, edges)
     keep = [j for j in np.unique(idx) if (idx == j).sum() >= 5]
     return np.array([x[idx == j].mean() for j in keep]), np.array([f[idx == j].mean() for j in keep])
@@ -38,17 +36,17 @@ def main():
     colors = plt.rcParams["axes.prop_cycle"].by_key()["color"]
     for i, path in enumerate(args.csv):
         ax = axes[0, i]
-        d = np.genfromtxt(path, delimiter=",", names=True)[1:]  # first row can be a partial line
+        d = np.genfromtxt(path, delimiter=",", names=True)[1:]
         x = d["x_mm"]
-        f = np.sign(x) * np.abs(load_force(d))  # gauge pushes against the spring, so force has the sign of x
-        cmd = -d["F_N"]                         # force the user should feel
+        f = np.sign(x) * np.abs(load_force(d))
+        cmd = -d["F_N"]
         unsat = np.abs(d["duty"]) < 0.99
         m = unsat & (np.abs(x) > 1.0)
-        k_cmd = np.polyfit(x[m], cmd[m], 1)[0] * 1000.0 if m.sum() > 20 else np.nan  # K actually used, from the log
+        k_cmd = np.polyfit(x[m], cmd[m], 1)[0] * 1000.0 if m.sum() > 20 else np.nan
         c = colors[i % len(colors)]
         lab = args.label[i] if i < len(args.label) else f"K = {k_cmd:.0f}"
 
-        # Push-out (|x| growing) and return (|x| shrinking) separate motor force from friction
+        # Split push-out and return
         ax_abs = np.convolve(np.abs(x), np.ones(15) / 15, mode="same")
         out_m = np.gradient(ax_abs) > 0.002
         in_m = np.gradient(ax_abs) < -0.002
