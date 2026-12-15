@@ -9,7 +9,7 @@
 #define PIN_LOAD_CLK         3    // HX711 CLK (SCK)
 const float LOAD_COUNTS_PER_G = -1057.0f;  // hanging 218 g read 230400 counts, 2026-12-11 (matches 1064 from 50-528 g); minus so a hanging weight reads positive
 
-#define CONTROL_ENCODER_TOP  false  // false: motor encoder (finer, matches ruler), true: top encoder (reads 4-10 % high, shifts with pivot play)
+#define CONTROL_ENCODER_TOP  false  // false: motor encoder (finer, matches ruler), true: top encoder (reads 7-12 % high vs. motor encoder and ruler)
 const int TOP_DIR = -1;             // sign so the top encoder reads the same direction as the motor encoder; verify
 
 // Geometry
