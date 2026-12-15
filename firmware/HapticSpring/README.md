@@ -11,7 +11,7 @@ All pins, dimensions and limits are in `config.h`.
 ## Libraries
 Arduino IDE -> Library Manager: **Simple FOC** and **SimpleFOCDrivers**.
 
-## Values to fill in `config.h`
+## Settings in `config.h`
 | Constant | Meaning | Status |
 |---|---|---|
 | `CONTROL_ENCODER_TOP` | controller uses the top (pivot) encoder instead of the motor encoder | `false` (motor encoder: finer resolution) |
@@ -66,9 +66,12 @@ Close the Arduino Serial Monitor first: only one program can use the port.
 ## Analysis
 `python analysis/capstan_transmission.py analysis/data/capstan_sweeps.csv` compares the two encoders
 (smoothness, and measured vs theoretical capstan ratio for slip).
-`python analysis/force_displacement.py probe_k50.csv probe_k100.csv --k 50 100` plots load-cell force
-against handle displacement with the ideal K line.
+`python analysis/force_displacement.py analysis/data/probe_k50.csv analysis/data/probe_k100.csv analysis/data/probe_k150.csv`
+plots load-cell force against handle displacement with the commanded K line.
 
 ## Demo
+- Low stiffness: [low_stiffness.mp4](https://drive.google.com/file/d/1Mpf91EUKHSbMYSQ2WmQKyBAEalHxFLyu/view)
+- High stiffness: [high_stiffness.mp4](https://drive.google.com/file/d/1IxSDgtHpLmfoldXSvjEd7levTMaf0ED9/view)
+
 [demo/spring_demo_with_logs.mp4](demo/spring_demo_with_logs.mp4): virtual spring (K = 100 N/m) on the device,
 iPhone camera on the left and the live Serial Monitor log on the right (14 s).
